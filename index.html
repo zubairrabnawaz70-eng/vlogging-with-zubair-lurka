@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vlogging with ZUBAIR LURKA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f5f7fb;
+}
+header{
+    background:linear-gradient(90deg,#000,#1e1e1e);
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+nav{
+    background:#111;
+    padding:10px;
+    text-align:center;
+}
+nav a{
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+section{
+    padding:40px 20px;
+    text-align:center;
+}
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+.card{
+    background:white;
+    padding:20px;
+    margin:15px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    display:inline-block;
+    width:300px;
+    vertical-align:top;
+}
+button{
+    background:#ff0055;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+input, select{
+    width:90%;
+    padding:10px;
+    margin:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+.price-box{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff0055;
+    margin-top:10px;
+}
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Vlogging with ZUBAIR LURKA</h1>
+<p>Buy, Sell & Price Your Vlogs Professionally</p>
+</header>
+
+<nav>
+<a href="#sell">Sell Vlog</a>
+<a href="#price">Vlog Price</a>
+<a href="#market">Marketplace</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- SELL VLOG -->
+<section id="sell">
+<div class="container">
+<h2>Sell Your Vlog</h2>
+
+<div class="card">
+<h3>Upload Vlog Info</h3>
+<input type="text" placeholder="Vlog Title">
+<input type="text" placeholder="Your Name">
+<input type="number" placeholder="Duration (minutes)">
+<input type="text" placeholder="Category (Travel, Food, Tech)">
+<input type="number" placeholder="Your Price ($)">
+<button>Submit Vlog</button>
+</div>
+
+</div>
+</section>
+
+<!-- PRICE CALCULATOR -->
+<section id="price" style="background:#eef1f7;">
+<div class="container">
+<h2>Vlog Price Calculator</h2>
+
+<div class="card">
+<h3>Calculate Your Vlog Value</h3>
+
+<input type="number" id="views" placeholder="Expected Views">
+<input type="number" id="minutes" placeholder="Vlog Duration (minutes)">
+<select id="quality">
+<option value="1">Normal Quality</option>
+<option value="1.5">HD Quality</option>
+<option value="2">4K Quality</option>
+</select>
+
+<button onclick="calculatePrice()">Calculate Price</button>
+
+<div class="price-box" id="priceResult">$0</div>
+</div>
+
+</div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="market">
+<div class="container">
+<h2>Vlog Marketplace</h2>
+
+<div class="card">
+<h3>Travel Vlog</h3>
+<p>By: Ali Khan</p>
+<p>Price: $25</p>
+<button>Buy Now</button>
+</div>
+
+<div class="card">
+<h3>Food Vlog</h3>
+<p>By: Sara</p>
+<p>Price: $18</p>
+<button>Buy Now</button>
+</div>
+
+<div class="card">
+<h3>Tech Review</h3>
+<p>By: ZUBAIR LURKA</p>
+<p>Price: $40</p>
+<button>Buy Now</button>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#eef1f7;">
+<div class="container">
+<h2>Contact Us</h2>
+
+<div class="card">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Message" style="width:90%;height:100px;"></textarea>
+<br><br>
+<button>Send Message</button>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Vlogging with ZUBAIR LURKA | All Rights Reserved</p>
+</footer>
+
+<script>
+function calculatePrice(){
+    let views = document.getElementById("views").value;
+    let minutes = document.getElementById("minutes").value;
+    let quality = document.getElementById("quality").value;
+
+    if(views=="" || minutes==""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let basePrice = (views * 0.01) + (minutes * 2);
+    let finalPrice = basePrice * quality;
+
+    document.getElementById("priceResult").innerText = "$" + finalPrice.toFixed(2);
+}
+</script>
+
+</body>
+</html>
